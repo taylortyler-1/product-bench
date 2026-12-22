@@ -6,7 +6,7 @@ Read this when writing the scenarios for a user story in a PRD. Each story gets 
 
 ````markdown
 ```gherkin
-Feature: <feature name>
+Feature: <story goal>
 
   Background:
     Given <state shared by every scenario below>
@@ -34,7 +34,7 @@ Feature: <feature name>
 - **When** is a single user action or event. Use one `When` per scenario. If you need two, you have two scenarios.
 - **Then** is an outcome someone can observe: what the user sees, what is saved, what is blocked. Don't assert internal state ("the database row is created").
 - Use `And` / `But` to add more steps of the same type. Never start a scenario with `And`.
-- Write in present tense, third person ("the admin saves the filter"), or consistently in the story's user type.
+- Write in present tense, third person ("the admin saves the filter"), consistent with the story's user role.
 - Describe behavior, not UI mechanics. Good: "When the admin saves the filter". Bad: "When the admin clicks the blue Save button in the top right".
 - Use concrete values where they matter to the rule ("21st filter", "a name over 50 characters"), and leave them out where they don't.
 
@@ -48,9 +48,9 @@ Feature: <feature name>
 Each story needs:
 
 1. **At least one happy path.**
-2. **At least one edge or error path.** Pick from: invalid input, empty state, limit reached, permission denied, duplicate, cancel or abandon, network or system failure.
+2. **At least one edge or error path.** Pick from what actually matters to the story: invalid input, empty state, limit reached, permission denied, duplicate, cancel or abandon, or system failure.
 
-Each scenario should map to a requirement from the story's `Covers:` line. If a requirement has no scenario, add one. If a scenario tests behavior no requirement states, either add the requirement or remove the scenario.
+Because there is no separate Requirements section, the scenarios carry the behavioral rules (limits, validations, permissions, empty states). If a rule matters, write a scenario for it.
 
 ## Anti-patterns
 
@@ -59,7 +59,7 @@ Each scenario should map to a requirement from the story's `Covers:` line. If a 
 - **Vague outcomes.** "Then it works" or "Then the user is happy". State what is observable.
 - **Chained actions.** `When` followed by `And` more actions. Use separate scenarios.
 - **Scenarios that depend on each other.** Each must set up its own state through `Given`.
-- **Untestable wording.** "quickly", "properly", "appropriate message". Use a number or exact text.
+- **Untestable wording.** "quickly", "properly", "appropriate message". Use a number or exact rule.
 - **Tables and parameterized scenarios.** Don't use `Scenario Outline` or `Examples:` tables. Write each case as its own `Scenario`.
 
 ## Example
