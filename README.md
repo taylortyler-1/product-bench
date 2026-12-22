@@ -2,17 +2,53 @@
 
 **Status:** In Progress
 
-Product management skills that draft, so PMs can decide.
+A plugin marketplace of product management skills that draft, so PMs can decide.
 
-product-bench takes a feature from product brief to a ready-to-build engineering project. Each skill produces a draft, and a person approves it before the next step starts. The AI handles the document work. You keep the decisions.
+`product-bench` open-sources a lightweight, Markdown-first product operating loop: taking a rough feature idea through discovery, into a lean PRD, and out to an engineering project ready for kickoff. Each skill produces a draft, and a person approves it before the next step starts. The AI handles the document work. You keep the decisions.
 
-Works with Claude Code and any agent that supports the [Agent Plugins](https://agent-plugins.org/) standard, including Cursor, VS Code, GitHub Copilot and Codex. Packaged with [fanout](https://github.com/taylortyler-1/fanout).
+Packaged as a unified multi-platform marketplace with [fanout](https://github.com/taylortyler-1/fanout) for **Claude Code**, **Cursor**, **GitHub Copilot / VS Code**, **Codex (`agent-plugin`)**, and **Antigravity**.
 
 ## The idea: draft, don't decide
 
-Most AI product tools try to write the final version. product-bench doesn't. Every skill is named draft-* because nothing it produces is final until a person approves it.
+Most AI product tools try to write the final version. `product-bench` doesn't. Every skill is named `draft-*` because nothing it produces is final until a person approves it.
 
-- People own the problem. The brief, which says who has the problem and why it matters now, comes from the PM. draft-product-brief asks questions and organizes your answers. It never invents the problem.
-- Every step has an approver. Each draft is reviewed before it feeds the next skill.
-- Engineers own the build. The workflow stops at the engineering project. Developers write the tickets and decide how the feature gets built.
-- Requirements are testable. User stories come with Gherkin scenarios, so reviewers check concrete behavior instead of skimming prose.
+- **People own the problem.** Skills ask questions, separate known facts from assumptions, and never invent user research, metrics, or decisions.
+- **Every step has an approver.** Each draft is reviewed before it feeds the next skill.
+- **PRDs stay lean.** A PRD captures just what we're building: an objective, user stories with Gherkin scenarios, and a decision log. Discovery holds the problem framing and validation; engineering holds the implementation.
+- **Engineers own the build.** The workflow stops at the engineering project. Developers design the technical approach and write their own tickets.
+- **Markdown-first, modular by design.** `product-core` works anywhere with zero external tool setup, while the marketplace structure leaves room for optional tool-specific or platform-specific plugins later.
+
+## Marketplace plugins
+
+### `product-core` (`plugins/product-core`)
+
+The Markdown-first core workflow. Works across all supported platforms.
+
+| Skill | Purpose | Input | Output |
+| --- | --- | --- | --- |
+| `draft-discovery-project` | Frame discovery: define the audience, clarify the problem, prototype solutions, and validate them. | Rough feature idea or notes | Discovery project (Markdown) |
+| `draft-prd` | Capture what we're building: objective, user stories with Gherkin scenarios, and a decision log. | Discovery project, rough notes, or conversation | Lean PRD (Markdown) |
+| `draft-engineering-project` | Hand off an approved PRD as a delivery-ready engineering project without prescribing how to build it. | Approved PRD (and optional discovery project) | Engineering project kickoff (Markdown) |
+
+```
+Rough idea ──▶ draft-discovery-project ──▶ [Approve & Validate]
+                                                   │
+                                                   ▼
+                                              draft-prd ──▶ [Approve PRD]
+                                                                  │
+                                                                  ▼
+                                                     draft-engineering-project ──▶ [Engineering owns build & tickets]
+```
+
+You can run the full loop starting from a rough idea, or jump straight into `/draft-prd` from existing notes or a conversation.
+
+## Building the marketplace
+
+Requires [fanout](https://github.com/taylortyler-1/fanout):
+
+```bash
+fanout validate
+fanout build --force
+```
+
+`fanout build` writes the unified marketplace into `dist/`, including marketplace catalogs for Claude Code, Cursor, Copilot, and Codex (`agent-plugin`), plus built plugin packages for all configured platforms (including `dist/plugins/antigravity/product-core`).
