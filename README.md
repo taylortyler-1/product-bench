@@ -6,7 +6,7 @@ A plugin marketplace of product management skills that draft, so PMs can decide.
 
 `product-bench` open-sources a lightweight, Markdown-first product operating loop: taking a rough feature idea through discovery, into a lean PRD, and out to an engineering project ready for kickoff. Each skill produces a draft, and a person approves it before the next step starts. The AI handles the document work. You keep the decisions.
 
-Packaged as a unified multi-platform marketplace with [fanout](https://github.com/taylortyler-1/fanout) for **Claude Code**, **Cursor**, **GitHub Copilot / VS Code**, **Codex (`agent-plugin`)**, and **Antigravity**.
+Packaged as a unified multi-platform marketplace with [fanout](https://github.com/taylortyler-1/fanout) and published to [product-bench-marketplace](https://github.com/taylortyler-1/product-bench-marketplace) for **Claude Code**, **Cursor**, **GitHub Copilot / VS Code**, **Codex (`agent-plugin`)**, and **Antigravity**.
 
 ## The idea: draft, don't decide
 
@@ -41,6 +41,33 @@ Rough idea ──▶ draft-discovery-project ──▶ [Approve & Validate]
 ```
 
 You can run the full loop starting from a rough idea, or jump straight into `/draft-prd` from existing notes or a conversation.
+
+## Install
+
+Built plugins are published automatically to [taylortyler-1/product-bench-marketplace](https://github.com/taylortyler-1/product-bench-marketplace):
+
+- **Claude Code:**
+  ```sh
+  claude plugin marketplace add taylortyler-1/product-bench-marketplace
+  claude plugin install product-core@product-bench
+  ```
+- **Codex (`agent-plugin`):**
+  ```sh
+  codex plugin marketplace add taylortyler-1/product-bench-marketplace
+  codex plugin add product-core@product-bench
+  ```
+- **VS Code / GitHub Copilot:** Add `"taylortyler-1/product-bench-marketplace"` to `chat.plugins.marketplaces` in VS Code settings, or run:
+  ```sh
+  copilot plugin marketplace add taylortyler-1/product-bench-marketplace
+  ```
+- **Cursor:** Open **Settings → Plugins → Add Marketplace** and import `https://github.com/taylortyler-1/product-bench-marketplace`, or run:
+  ```sh
+  cursor-agent plugin marketplace add https://github.com/taylortyler-1/product-bench-marketplace
+  ```
+- **Antigravity:** Clone [product-bench-marketplace](https://github.com/taylortyler-1/product-bench-marketplace) and install the plugin directory:
+  ```sh
+  agy plugin install ./plugins/antigravity/product-core
+  ```
 
 ## Building the marketplace
 
