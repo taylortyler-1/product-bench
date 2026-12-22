@@ -1,0 +1,5 @@
+name: product-core
+version: 0.1.0
+description: Markdown-first product workflow — draft discovery projects, lean PRDs (objective, user stories with Gherkin scenarios, decision log), and engineering project kickoffs.
+repository: https://github.com/taylortyler-1/product-bench
+keywords: [product-management, prd, discovery, gherkin]

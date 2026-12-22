@@ -1,10 +1,15 @@
-# fanout.yaml: metadata for the plugins fanout builds.
-# See https://github.com/taylortyler-1/fanout#configure-your-build
+# fanout.yaml: marketplace catalog built with fanout.
+# See https://github.com/taylortyler-1/fanout#plugin-marketplaces
 name: product-bench
-version: 0.1.0
-description: Draft discovery plans, prototypes, PRDs with Gherkin acceptance criteria, design specs and engineering projects from a product brief. Every output is a draft a person approves.
+displayName: Product Bench
+description: Product management skills that draft, so PMs can decide.
 author:
   name: "Taylor Tyler"
-repository: https://github.com/taylortyler-1/product-bench
+homepage: https://github.com/taylortyler-1/product-bench
+repository: https://github.com/taylortyler-1/product-bench-marketplace
 license: MIT
-platforms: [agent-plugin, claude-code]
+platforms: [agent-plugin, antigravity, claude-code, copilot, cursor]
+layout: unified
+plugins:
+  - path: ./plugins/product-core
+    category: product-management
